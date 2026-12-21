@@ -20,16 +20,21 @@ def build_vehicle_classifier(num_classes: int = 4, pretrained: bool = False) -> 
 
 
 class JunctionVehicleCounter:
-    """MOG2 motion detector with simple centroid tracking and virtual line-crossing counter."""
+    """MOG2 motion detector with centroid tracking and virtual line-crossing counter."""
 
-    def __init__(self, line_y: int = 270, min_area: int = 600, road_y_min: int = 135):
-        self.bg = cv2.createBackgroundSubtractorMOG2(history=120, varThreshold=32, detectShadows=True)
+    def __init__(self, line_y: int = 275, min_area: int = 400, road_y_min: int = 135):
+        self.bg = cv2.createBackgroundSubtractorMOG2(history=200, varThreshold=25, detectShadows=True)
         self.line_y = line_y
         self.min_area = min_area
         self.road_y_min = road_y_min
         self.prev_centroids: list[tuple[int, int]] = []
         self.counts: dict[str, int] = {c: 0 for c in VEHICLE_CLASSES}
         self.total_crossed = 0
+
+    def warmup(self, empty_frame_bgr: np.ndarray, steps: int = 10) -> None:
+        """Initialize MOG2 background statistics on a clean static road frame."""
+        for _ in range(steps):
+            self.bg.apply(empty_frame_bgr)
 
     @staticmethod
     def _heuristic_class(w: int, h: int) -> str:
@@ -42,8 +47,13 @@ class JunctionVehicleCounter:
             return "motorcycle"
         return "car"
 
-    def process_frame(self, frame_bgr: np.ndarray, model: nn.Module | None = None) -> tuple[np.ndarray, list[tuple[int, int, int, int, str]]]:
-        fg = self.bg.apply(frame_bgr)
+    def process_frame(
+        self,
+        frame_bgr: np.ndarray,
+        model: nn.Module | None = None,
+        learning_rate: float = -1.0,
+    ) -> tuple[np.ndarray, list[tuple[int, int, int, int, str]]]:
+        fg = self.bg.apply(frame_bgr, learningRate=learning_rate)
         _, fg = cv2.threshold(fg, 200, 255, cv2.THRESH_BINARY)
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
         fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, kernel)
@@ -75,7 +85,6 @@ class JunctionVehicleCounter:
             detections.append((x, y, w, h, v_cls))
             curr_centroids.append((cx, cy))
 
-            # Check crossing across horizontal virtual line
             for px, py in self.prev_centroids:
                 if abs(px - cx) < 45 and py < self.line_y <= cy:
                     self.total_crossed += 1

@@ -1,21 +1,21 @@
 # Computer Vision Projects Portfolio
 
-A collection of **10 end-to-end classical Computer Vision projects** built with Python, OpenCV, NumPy, and Pillow for **CSE381 Computer Vision (MSA University)**. Every project includes clean modular source code, automated synthetic benchmarks with quantitative metrics, visual comparison outputs, and animated demo GIFs — runnable offline in a single command.
+A collection of **10 end-to-end Computer Vision & Deep Learning projects** built for **CSE381 Computer Vision (MSA University)** using Python, OpenCV, PyTorch, Torchvision, Scikit-Learn, NumPy, Pillow, Matplotlib, and Streamlit. Every project includes modular source code, automated synthetic benchmarks, visual outputs, and animated demo GIFs runnable offline in one command.
 
 ## Projects
 
 | # | Project | Core Techniques | Key Highlights |
-|---|---|---|---|
-| 01 | [Arabic Document ISP & OCR](01-arabic-doc-isp-ocr) | Sauvola / Adaptive Thresholding, Deskew, Morphology | Cleans shadowed, skewed Arabic document scans for downstream OCR |
-| 02 | [Smart City Traffic & Parking](02-smart-city-traffic-parking) | Background Subtraction, Centroid Tracking, ROI Occupancy | Vehicle counting and automated parking-slot availability monitoring |
-| 03 | [AgriTech Sizer & Disease Detector](03-agritech-sizer-disease) | HSV Segmentation, Reference Calibration, Area Grading | Measures produce size and quantifies leaf/fruit defect ratios |
-| 04 | [Camera ISP & Desert HDR](04-camera-isp-desert-hdr) | White Balance, Gamma/Tone Mapping, Mertens/Exposure Fusion | Recovers high-dynamic-range detail (`110.4x` ratio) across harsh lighting |
-| 05 | [Campus Panorama & AR Guide](05-campus-panorama-ar-guide) | Feature Matching, RANSAC Homography, `solvePnP` 3D Pose | Feather-blended multi-view panorama (`79–87%` inliers) & 3D AR plaque overlay |
-| 06 | [Hough Lanes & Sports View](06-hough-lanes-sports-view) | Canny, `HoughLinesP`, Homography Bird's-Eye View | Smoothed highway lane offset (`-0.19m` to `+0.29m`) & football tactical radar |
-| 07 | [Coin Metrology & OMR Grader](07-metrology-coins-exam-grader) | Reference Scaling (`px/mm`), HSV Ring Classification, OMR Warp | Egyptian coin sizing/summing (`4.50 EGP`) & skewed bubble-sheet auto-grading |
-| 08 | [FFT Restoration & Inpainting](08-fft-restoration-inpainting) | 2D DFT Auto-Notch Filter, White Top-Hat, Telea / Navier-Stokes | Removes periodic banding (`20.41 -> 44.45 dB` PSNR) & repairs archival scratches |
-| 09 | [Optical Flow Motion Lab](09-optical-flow-motion-lab) | Sparse Lucas-Kanade (FB Check), Dense Farneback, Quiver / HSV | Dual-mode motion tracking with ground-truth End-Point Error (`2.05 px/frame`) |
-| 10 | [Stereo Depth & Calibration Lab](10-stereo-depth-calibration-lab) | Zhang's Calibration, Undistortion, `StereoSGBM` Metric Depth | Sub-pixel `9x6` calibration, barrel correction, & 3-plane metric depth (`Z = fB/d`) |
+| :-: | :--- | :--- | :--- |
+| 01 | [Arabic Document ISP & OCR](01-arabic-doc-isp-ocr) | Homography, Gray-World WB, LAB CLAHE, Adaptive Thresholding, PyTorch CNN (`ArabicCharCNN` / `MobileNetV2`) | Quad rectification, harsh-light recovery, RTL connected-component extraction (`47` glyphs on demo) & 28-class OCR training |
+| 02 | [Smart City Traffic & Parking](02-smart-city-traffic-parking) | Canny Edge Density, Temporal Smoothing, MOG2, Centroid Line-Crossing, `MobileNetV2` | Parking occupancy chart logging & 4-class vehicle counting (`car`, `bus`, `truck`, `motorcycle`) |
+| 03 | [AgriTech Sizer & Disease AI](03-agritech-sizer-disease) | Reference Card Scaling (`8.56 cm`), HSV Ripeness, Scikit-Learn `kNN` vs PyTorch `MobileNetV2` | Produce sizing (`6.81 x 6.29 cm`, `Ripe (Red)`) & classical-vs-CNN leaf-disease benchmark |
+| 04 | [Camera ISP & Desert HDR](04-camera-isp-desert-hdr) | RGGB Bayer Simulation, Bilinear Demosaic, WB, Gamma, Multi-Exposure HDR + Reinhard, Streamlit | 3-exposure fusion (`110.4:1` dynamic range ratio) & interactive `app.py` slider studio |
+| 05 | [Campus Panorama & AR Guide](05-campus-panorama-ar-guide) | SIFT/ORB, Lowe's Ratio Test, RANSAC Homography, Feather Blending, Asymmetric Marker + `solvePnP` | 3-view stitched panorama (`1319x422 px`, `79.4%` & `86.6%` inliers) & 3D AR exhibit plaque |
+| 06 | [Hough Lanes & Sports View](06-hough-lanes-sports-view) | Canny, `HoughLinesP`, Weighted `x = ay + b` Fit, Court Homography + HSV Tracking | Smoothed highway lane offset (`-0.19m` to `+0.29m`) & `5v5 + ball` Bird's-Eye tactical radar |
+| 07 | [Coin Metrology & OMR Grader](07-metrology-coins-exam-grader) | `px/mm` Reference Calibration, Ring-vs-Core HSV, Perspective OMR Warp | Egyptian coin sizing/summing (`7` coins, `4.50 EGP`) & skewed bubble-sheet grading (`8/10`, flags `WRONG`/`MULTI`) |
+| 08 | [FFT Restoration & Inpainting](08-fft-restoration-inpainting) | 2D DFT Auto-Notch Filter, White Top-Hat Masking, Telea / Navier-Stokes Inpainting | Periodic banding removal (`4` spikes, `20.41 -> 44.45 dB` PSNR) & scratch repair (`36.78` / `37.06 dB`) |
+| 09 | [Optical Flow Motion Lab](09-optical-flow-motion-lab) | Sparse Pyramidal Lucas-Kanade (FB Check), Dense Farneback, Quiver / HSV / Heatmap | Dual-mode tracking (`64` moving tracks, `7.75 px/frame`) & dense flow (`2.05 px/frame` mean EPE) |
+| 10 | [Stereo Depth & Calibration Lab](10-stereo-depth-calibration-lab) | Zhang's `9x6` Calibration, Sub-Pixel Corners, Undistortion, `StereoSGBM` Metric Depth | Barrel-distortion removal & 3-plane metric depth (`Z = f*B/d`: `1.63m`, `2.6m`, `5.0m`) |
 
 ## Quick Start
 
@@ -24,15 +24,22 @@ git clone https://github.com/ahmedantar866-commits/Computer-Vision-Projects.git
 cd Computer-Vision-Projects
 pip install -r requirements.txt
 
-# Run any project's standalone benchmark and demo GIF generator
+# Run any project's standalone demo & asset generator
 cd 10-stereo-depth-calibration-lab
 python main.py --make-demo
 ```
 
+To launch the interactive Mini-ISP & HDR web studio:
+
+```bash
+cd 04-camera-isp-desert-hdr
+streamlit run app.py
+```
+
 ## Tech Stack
-- **Language:** Python 3
-- **Core Libraries:** OpenCV (`cv2`), NumPy, Pillow (PIL)
-- **Concepts Covered:** Image Signal Processing (ISP), Color Spaces, Morphology, Frequency Domain (2D FFT), Feature Geometry & Homography, Camera Calibration & 3D Stereo Depth, Optical Flow, Document Metrology, and Classical Inpainting
+- **Core Vision & Scientific:** Python 3, OpenCV (`cv2`), NumPy, Pillow, Matplotlib
+- **Machine Learning & Deep Learning:** PyTorch, Torchvision (`MobileNetV2`), Scikit-Learn (`kNN`)
+- **Interactive UI:** Streamlit
 
 ## Author
 **Ahmed Antar** — Computer Science Engineering, MSA University  
