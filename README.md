@@ -1,29 +1,39 @@
-# CSE381 Computer Vision Portfolio (10 Combined Projects)
+# Computer Vision Projects Portfolio
 
-A unified Computer Vision and Deep Learning portfolio covering all 18 concepts from the CSE381/CSE5635 Computer Vision catalog (MSA University), combining classical geometry, camera/ISP pipelines, augmented reality, and transfer-learned CNNs.
+A collection of **10 end-to-end classical Computer Vision projects** built with Python, OpenCV, NumPy, and Pillow for **CSE381 Computer Vision (MSA University)**. Every project includes clean modular source code, automated synthetic benchmarks with quantitative metrics, visual comparison outputs, and animated demo GIFs — runnable offline in a single command.
 
-## Projects Index
+## Projects
 
-| # | Project Folder | Combined Topics | Core Techniques |
-| :-: | :--- | :--- | :--- |
-| 1 | [01-arabic-doc-isp-ocr](./01-arabic-doc-isp-ocr) | Doc Scanner + Harsh-Light Rectifier + Arabic OCR | Homography, Gray-World WB, CLAHE, PyTorch CNN |
-| 2 | [02-smart-city-traffic-parking](./02-smart-city-traffic-parking) | Smart Parking + Cairo Junction Vehicle Counter | MOG2 Background Modeling, Transfer-Learned CNN |
-| 3 | [03-agritech-sizer-disease](./03-agritech-sizer-disease) | Fruit Photogrammetric Sizer + Leaf Disease AI | Camera Calibration, GrabCut, kNN vs CNN |
-| 4 | [04-camera-isp-desert-hdr](./04-camera-isp-desert-hdr) | Multi-Exposure Desert HDR + Mini-ISP Studio | Demosaic, WB, Gamma, HDR Tone-Mapping, Streamlit |
-| 5 | [05-campus-panorama-ar-guide](./05-campus-panorama-ar-guide) | Campus Panorama Stitcher + AR Exhibit Guide | SIFT/ORB, RANSAC Blending, ArUco + `solvePnP` |
-| 6 | [06-hough-lanes-sports-view](./06-hough-lanes-sports-view) | Ring-Road Lane Detector + Sports Tactical View | Canny, HoughLinesP, Court Homography |
-| 7 | [07-metrology-coins-exam-grader](./07-metrology-coins-exam-grader) | Egyptian Coin Counter + Bubble-Sheet Grader | HoughCircles, Contours, Adaptive Thresholding |
-| 8 | [08-deepfake-frame-detector](./08-deepfake-frame-detector) | Deepfake / Face-Swap Frame Detector | Face Detection, CNN Classifier, Occlusion/Grad-CAM |
-| 9 | [09-crowd-density-estimator](./09-crowd-density-estimator) | Hajj/Umrah Crowd Density Estimator | Edge Baseline, CNN Density Regression, Heatmap |
-| 10 | [10-medical-imaging-screening](./10-medical-imaging-screening) | Medical Imaging Screening Classifier | Transfer Learning CNN, Precision/Recall, Confusion Matrix |
+| # | Project | Core Techniques | Key Highlights |
+|---|---|---|---|
+| 01 | [Arabic Document ISP & OCR](01-arabic-doc-isp-ocr) | Sauvola / Adaptive Thresholding, Deskew, Morphology | Cleans shadowed, skewed Arabic document scans for downstream OCR |
+| 02 | [Smart City Traffic & Parking](02-smart-city-traffic-parking) | Background Subtraction, Centroid Tracking, ROI Occupancy | Vehicle counting and automated parking-slot availability monitoring |
+| 03 | [AgriTech Sizer & Disease Detector](03-agritech-sizer-disease) | HSV Segmentation, Reference Calibration, Area Grading | Measures produce size and quantifies leaf/fruit defect ratios |
+| 04 | [Camera ISP & Desert HDR](04-camera-isp-desert-hdr) | White Balance, Gamma/Tone Mapping, Mertens/Exposure Fusion | Recovers high-dynamic-range detail (`110.4x` ratio) across harsh lighting |
+| 05 | [Campus Panorama & AR Guide](05-campus-panorama-ar-guide) | Feature Matching, RANSAC Homography, `solvePnP` 3D Pose | Feather-blended multi-view panorama (`79–87%` inliers) & 3D AR plaque overlay |
+| 06 | [Hough Lanes & Sports View](06-hough-lanes-sports-view) | Canny, `HoughLinesP`, Homography Bird's-Eye View | Smoothed highway lane offset (`-0.19m` to `+0.29m`) & football tactical radar |
+| 07 | [Coin Metrology & OMR Grader](07-metrology-coins-exam-grader) | Reference Scaling (`px/mm`), HSV Ring Classification, OMR Warp | Egyptian coin sizing/summing (`4.50 EGP`) & skewed bubble-sheet auto-grading |
+| 08 | [FFT Restoration & Inpainting](08-fft-restoration-inpainting) | 2D DFT Auto-Notch Filter, White Top-Hat, Telea / Navier-Stokes | Removes periodic banding (`20.41 -> 44.45 dB` PSNR) & repairs archival scratches |
+| 09 | [Optical Flow Motion Lab](09-optical-flow-motion-lab) | Sparse Lucas-Kanade (FB Check), Dense Farneback, Quiver / HSV | Dual-mode motion tracking with ground-truth End-Point Error (`2.05 px/frame`) |
+| 10 | [Stereo Depth & Calibration Lab](10-stereo-depth-calibration-lab) | Zhang's Calibration, Undistortion, `StereoSGBM` Metric Depth | Sub-pixel `9x6` calibration, barrel correction, & 3-plane metric depth (`Z = fB/d`) |
 
-## Quick Setup
+## Quick Start
+
 ```bash
 git clone https://github.com/ahmedantar866-commits/Computer-Vision-Projects.git
 cd Computer-Vision-Projects
 pip install -r requirements.txt
+
+# Run any project's standalone benchmark and demo GIF generator
+cd 10-stereo-depth-calibration-lab
+python main.py --make-demo
 ```
 
-## Built with
-Python · OpenCV · PyTorch · Torchvision · Scikit-Learn · NumPy · Streamlit  
-CSE381 Computer Vision, MSA University
+## Tech Stack
+- **Language:** Python 3
+- **Core Libraries:** OpenCV (`cv2`), NumPy, Pillow (PIL)
+- **Concepts Covered:** Image Signal Processing (ISP), Color Spaces, Morphology, Frequency Domain (2D FFT), Feature Geometry & Homography, Camera Calibration & 3D Stereo Depth, Optical Flow, Document Metrology, and Classical Inpainting
+
+## Author
+**Ahmed Antar** — Computer Science Engineering, MSA University  
+Licensed under the [MIT License](LICENSE).
